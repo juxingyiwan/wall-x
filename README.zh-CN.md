@@ -1,6 +1,6 @@
 # Wall-X：仿真训练评估与真机部署
 
-[English](README.md) · [🎬 视频展厅](https://juxingyiwan.github.io/wall-x/showcase.html) · [上游 Wall-X](https://github.com/X-Square-Robot/wall-x) · [贡献指南](CONTRIBUTING.zh-CN.md) · [全部 CI 检查](https://github.com/juxingyiwan/wall-x/actions)
+[English](README.md) · [💡 拧灯泡演示](#rebot-bulb) · [🎬 视频展厅](https://juxingyiwan.github.io/wall-x/showcase.html) · [上游 Wall-X](https://github.com/X-Square-Robot/wall-x) · [贡献指南](CONTRIBUTING.zh-CN.md) · [全部 CI 检查](https://github.com/juxingyiwan/wall-x/actions)
 
 [![Core CPU regressions](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml) [![B601 deployment adapter](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml)
 
@@ -31,6 +31,16 @@ cd wall-x
 
 ## 演示
 
+<a id="rebot-bulb"></a>
+
+### ReBot：连续多圈拧下灯泡（重点长程演示）
+
+ReBot/B601 真机 `Unscrew the light bulb` 任务演示：连续多圈旋松灯泡并放置到桌面，使用在 50 条真机演示（30 Hz 共 47,093 帧，有效 batch 96，12 个 epoch 共 5,892 次更新，采用 `step 5892` 权重）上微调的单任务 Wall-OSS-0.5 checkpoint。下方无声动图按原速播放，点击即可打开原分辨率有声视频。
+
+[![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb)
+
+[🎬 播放完整视频 · 47.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) · [🎬 视频展厅](https://juxingyiwan.github.io/wall-x/showcase.html) · [ReBot 训练与部署参数](docs/rebot.zh-CN.md#reported-settings)
+
 <a id="rebot-results"></a>
 
 ### ReBot：Wall-OSS-0.5 与 RTC
@@ -43,23 +53,18 @@ Wall-OSS-0.5 真机对比：**左侧开启 RTC（实时动作分块），右侧�
 
 <a id="rebot-demos"></a>
 
-### ReBot：任务演示
+### ReBot：更多任务演示
 
 下方无声动图按原速展示每段完整演示。点击预览图可播放原分辨率视频，支持声音和全屏控制。各标题均为传给策略的完整任务指令。
 
 [🎬 视频展厅](https://juxingyiwan.github.io/wall-x/showcase.html)
 
-| `Grasp the cube to the bowl` | `Grasp the pen to the box` |
-| --- | --- |
-| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
-| [🎬 播放视频 · 12.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 播放视频 · 11.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+| `Grasp the cube to the bowl` | `Grasp the pen to the box` | `Grasp the cube into the closed top drawer` |
+| --- | --- | --- |
+| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
+| [🎬 播放视频 · 12.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 播放视频 · 11.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [🎬 播放视频 · 13.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
 
-| `Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
-| --- | --- |
-| [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
-| [🎬 播放视频 · 13.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [🎬 播放视频 · 47.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
-
-前三个桌面抓取与抽屉任务共用 12-epoch 三任务 Wall-OSS-0.5 checkpoint（有效 batch 64，16,000 次更新）；`Unscrew the light bulb` 使用在 50 条真机演示（30 Hz 共 47,093 帧，有效 batch 96，12 个 epoch 共 5,892 次更新，采用 `step 5892` 权重）上微调的单任务 Wall-OSS-0.5 checkpoint，详见 [ReBot 训练与部署参数](docs/rebot.zh-CN.md#reported-settings)。
+以上三个桌面抓取与抽屉任务共用 12-epoch 三任务 Wall-OSS-0.5 checkpoint（有效 batch 64，16,000 次更新），详见 [ReBot 训练与部署参数](docs/rebot.zh-CN.md#reported-settings)。
 
 <a id="experiments"></a>
 

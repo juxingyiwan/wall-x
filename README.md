@@ -1,6 +1,6 @@
 # Wall-X: Simulation Training, Evaluation and Real-Robot Deployment
 
-[中文](README.zh-CN.md) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [Upstream Wall-X](https://github.com/X-Square-Robot/wall-x) · [Contributing](CONTRIBUTING.md) · [All CI checks](https://github.com/juxingyiwan/wall-x/actions)
+[中文](README.zh-CN.md) · [💡 Light-bulb demo](#rebot-bulb) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [Upstream Wall-X](https://github.com/X-Square-Robot/wall-x) · [Contributing](CONTRIBUTING.md) · [All CI checks](https://github.com/juxingyiwan/wall-x/actions)
 
 [![Core CPU regressions](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml) [![B601 deployment adapter](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml)
 
@@ -31,6 +31,16 @@ Each guide contains the commands for the full workflow. For your first run, foll
 
 ## Demos
 
+<a id="rebot-bulb"></a>
+
+### ReBot: Unscrew the light bulb (featured long-horizon demo)
+
+Real-robot demonstration of `Unscrew the light bulb` on ReBot/B601: continuous multi-turn unscrewing and placement using a 12-epoch single-task Wall-OSS-0.5 checkpoint (50 demonstrations, 47,093 frames at 30 Hz, effective batch 96, 5,892 updates, evaluated at `step 5892`). The silent animation plays at original speed; click it to watch the full-resolution video with sound.
+
+[![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb)
+
+[🎬 Watch full video · 47.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [ReBot training and deployment settings](docs/rebot.md#reported-settings)
+
 <a id="rebot-results"></a>
 
 ### ReBot: Wall-OSS-0.5 with and without RTC
@@ -43,23 +53,18 @@ Wall-OSS-0.5 on the real robot: **RTC (real-time chunking) enabled on the left, 
 
 <a id="rebot-demos"></a>
 
-### ReBot: task demonstrations
+### ReBot: more task demonstrations
 
 The silent animations show each complete demonstration at its original speed. Click a preview to play the full-resolution video with sound and fullscreen controls. Each heading is the full task instruction passed to the policy.
 
 [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html)
 
-| `Grasp the cube to the bowl` | `Grasp the pen to the box` |
-| --- | --- |
-| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
-| [🎬 Watch video · 12.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 Watch video · 11.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+| `Grasp the cube to the bowl` | `Grasp the pen to the box` | `Grasp the cube into the closed top drawer` |
+| --- | --- | --- |
+| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
+| [🎬 Watch video · 12.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 Watch video · 11.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [🎬 Watch video · 13.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
 
-| `Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
-| --- | --- |
-| [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
-| [🎬 Watch video · 13.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [🎬 Watch video · 47.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
-
-The first three tabletop tasks share a 12-epoch three-task Wall-OSS-0.5 checkpoint (effective batch 64, 16,000 updates). `Unscrew the light bulb` uses a 12-epoch single-task Wall-OSS-0.5 checkpoint trained on 50 demonstrations (47,093 frames at 30 Hz, effective batch 96, 5,892 updates, evaluated at `step 5892`); see [ReBot training and deployment settings](docs/rebot.md#reported-settings).
+These three tabletop tasks share a 12-epoch three-task Wall-OSS-0.5 checkpoint (effective batch 64, 16,000 updates); see [ReBot training and deployment settings](docs/rebot.md#reported-settings).
 
 <a id="experiments"></a>
 

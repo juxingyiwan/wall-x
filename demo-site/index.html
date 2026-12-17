@@ -26,9 +26,11 @@
     .jump a { border: 1px solid #405058; border-radius: 8px; padding: 7px 14px; text-decoration: none; }
     section { padding-bottom: 36px; }
     h2 { margin: 0 0 18px; font-size: 23px; font-weight: 600; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     article { min-width: 0; background: #1a252c; border: 1px solid #344047; border-radius: 12px; overflow: hidden; scroll-margin-top: 24px; }
+    article.featured { grid-column: 1 / -1; border-color: #5b8f84; }
     article:target { border-color: #9ce6d4; }
+    .badge { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid #4d7b71; color: #9ce6d4; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
     video { display: block; width: 100%; height: auto; background: #000; }
     .details { padding: 20px; }
     h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
@@ -60,6 +62,7 @@
         <p class="intro">Real-robot adaptation, real-time chunking (RTC), and action-continuity improvements. Watch the complete demonstrations at their original resolution and speed, with sound and fullscreen controls.</p>
         <p class="intro" lang="zh-CN">面向 ReBot/B601 的真机适配、RTC 实时动作分块与动作连续性优化。完整演示保留原始分辨率与速度，支持声音和全屏播放。</p>
         <nav class="jump" aria-label="Jump to a section">
+          <a href="#bulb">Featured: Unscrew the light bulb / <span lang="zh-CN">重点演示：拧下灯泡</span></a>
           <a href="#tasks">Task demonstrations / <span lang="zh-CN">任务演示</span></a>
           <a href="#rtc">RTC comparison / <span lang="zh-CN">RTC 对比</span></a>
           <a href="#padding">Action padding / <span lang="zh-CN">Padding 对齐</span></a>
@@ -68,6 +71,18 @@
       <section id="tasks" aria-labelledby="tasks-title">
         <h2 id="tasks-title">Task demonstrations / <span lang="zh-CN">任务演示</span></h2>
         <div class="gallery">
+          <article class="featured" id="bulb">
+            <video controls playsinline preload="metadata" poster="assets/rebot_unscrew_the_light_bulb.jpg" aria-labelledby="bulb-title">
+              <source src="assets/rebot_unscrew_the_light_bulb.mp4" type="video/mp4">
+              <a href="assets/rebot_unscrew_the_light_bulb.mp4">Download MP4 / 下载视频</a>
+            </video>
+            <div class="details">
+              <span class="badge">Featured long-horizon demo · 重点长程演示</span>
+              <h3 id="bulb-title">Unscrew the light bulb</h3>
+              <p class="zh" lang="zh-CN">连续多圈拧下灯泡并放置到桌面（50 条演示 · 12 epochs / 5,892 步）</p>
+              <div class="meta"><span>47.0 s · 1280 × 720</span><a href="assets/rebot_unscrew_the_light_bulb.mp4" download>MP4 ↓</a></div>
+            </div>
+          </article>
           <article id="cube">
             <video controls playsinline preload="none" poster="assets/rebot_grasp_the_cube_to_the_bowl.jpg" aria-labelledby="cube-title">
               <source src="assets/rebot_grasp_the_cube_to_the_bowl.mp4" type="video/mp4">
@@ -99,17 +114,6 @@
               <h3 id="drawer-title">Grasp the cube into the closed top drawer</h3>
               <p class="zh" lang="zh-CN">打开上层抽屉并将方块放入</p>
               <div class="meta"><span>13.4 s · 1280 × 720</span><a href="assets/rebot_grasp_the_cube_into_the_closed_top_drawer.mp4" download>MP4 ↓</a></div>
-            </div>
-          </article>
-          <article id="bulb">
-            <video controls playsinline preload="none" poster="assets/rebot_unscrew_the_light_bulb.jpg" aria-labelledby="bulb-title">
-              <source src="assets/rebot_unscrew_the_light_bulb.mp4" type="video/mp4">
-              <a href="assets/rebot_unscrew_the_light_bulb.mp4">Download MP4 / 下载视频</a>
-            </video>
-            <div class="details">
-              <h3 id="bulb-title">Unscrew the light bulb</h3>
-              <p class="zh" lang="zh-CN">连续多圈拧下灯泡并放置到桌面（50 条演示 · 12 epochs / 5,892 步）</p>
-              <div class="meta"><span>47.0 s · 1280 × 720</span><a href="assets/rebot_unscrew_the_light_bulb.mp4" download>MP4 ↓</a></div>
             </div>
           </article>
         </div>

@@ -53,8 +53,9 @@ SOFTWARE.
     .intro { color: #acb9c0; font-size: 17px; margin: 0 0 8px; }
     .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
     .jump a { border: 1px solid #405058; border-radius: 999px; padding: 6px 14px; font-size: 14px; text-decoration: none; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 12px 0 44px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 12px 0 44px; }
     article { min-width: 0; background: #1a252c; border: 1px solid #344047; border-radius: 14px; overflow: hidden; scroll-margin-top: 24px; }
+    article.featured { grid-column: 1 / -1; border-color: #5b8f84; }
     article:target { border-color: #9ce6d4; }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       article { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
@@ -88,20 +89,32 @@ SOFTWARE.
         <p class="intro">Real-robot adaptation, real-time chunking (RTC), and action-continuity improvements. Watch the complete demonstrations at their original resolution and speed, with sound and fullscreen controls.</p>
         <p class="intro" lang="zh-CN">面向 ReBot/B601 的真机适配、RTC 实时动作分块与动作连续性优化。完整演示保留原始分辨率与速度，支持声音和全屏播放。</p>
         <nav class="jump" aria-label="Jump to a demonstration">
-          <a href="#cube">01 · Grasp the cube to the bowl</a>
-          <a href="#pen">02 · Grasp the pen to the box</a>
-          <a href="#drawer">03 · Grasp the cube into the closed top drawer</a>
-          <a href="#bulb">04 · Unscrew the light bulb</a>
+          <a href="#bulb">01 · Unscrew the light bulb (Featured)</a>
+          <a href="#cube">02 · Grasp the cube to the bowl</a>
+          <a href="#pen">03 · Grasp the pen to the box</a>
+          <a href="#drawer">04 · Grasp the cube into the closed top drawer</a>
         </nav>
       </header>
       <section class="gallery" aria-label="Real-robot video demonstrations">
+        <article class="featured" id="bulb">
+          <video controls playsinline preload="metadata" poster="assets/rebot_unscrew_the_light_bulb.jpg" aria-labelledby="bulb-title">
+            <source src="assets/rebot_unscrew_the_light_bulb.mp4" type="video/mp4">
+            <a href="assets/rebot_unscrew_the_light_bulb.mp4">Download the light-bulb demonstration / 下载拧灯泡演示</a>
+          </video>
+          <div class="details">
+            <div class="meta"><span class="tag">01 · Featured · ReBot / B601</span><span>47.0 s · 1280 × 720</span></div>
+            <h2 id="bulb-title">Unscrew the light bulb</h2>
+            <p class="zh" lang="zh-CN">连续多圈拧下灯泡并放置到桌面（50 条演示 · 12 epochs / 5,892 步 · batch 96）</p>
+            <a class="download" href="assets/rebot_unscrew_the_light_bulb.mp4" download>Download MP4 / <span lang="zh-CN">下载原视频</span> · 9.7 MB</a>
+          </div>
+        </article>
         <article id="cube">
           <video controls playsinline preload="metadata" poster="assets/rebot_grasp_the_cube_to_the_bowl.jpg" aria-labelledby="cube-title">
             <source src="assets/rebot_grasp_the_cube_to_the_bowl.mp4" type="video/mp4">
             <a href="assets/rebot_grasp_the_cube_to_the_bowl.mp4">Download the cube demonstration / 下载方块演示</a>
           </video>
           <div class="details">
-            <div class="meta"><span class="tag">01 · ReBot / B601</span><span>12.0 s · 1280 × 720</span></div>
+            <div class="meta"><span class="tag">02 · ReBot / B601</span><span>12.0 s · 1280 × 720</span></div>
             <h2 id="cube-title">Grasp the cube to the bowl</h2>
             <p class="zh" lang="zh-CN">将方块放入碗中</p>
             <a class="download" href="assets/rebot_grasp_the_cube_to_the_bowl.mp4" download>Download MP4 / <span lang="zh-CN">下载原视频</span> · 2.6 MB</a>
@@ -113,7 +126,7 @@ SOFTWARE.
             <a href="assets/rebot_grasp_the_pen_to_the_box.mp4">Download the pen demonstration / 下载笔演示</a>
           </video>
           <div class="details">
-            <div class="meta"><span class="tag">02 · ReBot / B601</span><span>11.4 s · 1280 × 720</span></div>
+            <div class="meta"><span class="tag">03 · ReBot / B601</span><span>11.4 s · 1280 × 720</span></div>
             <h2 id="pen-title">Grasp the pen to the box</h2>
             <p class="zh" lang="zh-CN">将笔放入盒中</p>
             <a class="download" href="assets/rebot_grasp_the_pen_to_the_box.mp4" download>Download MP4 / <span lang="zh-CN">下载原视频</span> · 2.4 MB</a>
@@ -125,22 +138,10 @@ SOFTWARE.
             <a href="assets/rebot_grasp_the_cube_into_the_closed_top_drawer.mp4">Download the drawer demonstration / 下载抽屉演示</a>
           </video>
           <div class="details">
-            <div class="meta"><span class="tag">03 · ReBot / B601</span><span>13.4 s · 1280 × 720</span></div>
+            <div class="meta"><span class="tag">04 · ReBot / B601</span><span>13.4 s · 1280 × 720</span></div>
             <h2 id="drawer-title">Grasp the cube into the closed top drawer</h2>
             <p class="zh" lang="zh-CN">打开上层抽屉并放入方块</p>
             <a class="download" href="assets/rebot_grasp_the_cube_into_the_closed_top_drawer.mp4" download>Download MP4 / <span lang="zh-CN">下载原视频</span> · 2.8 MB</a>
-          </div>
-        </article>
-        <article id="bulb">
-          <video controls playsinline preload="metadata" poster="assets/rebot_unscrew_the_light_bulb.jpg" aria-labelledby="bulb-title">
-            <source src="assets/rebot_unscrew_the_light_bulb.mp4" type="video/mp4">
-            <a href="assets/rebot_unscrew_the_light_bulb.mp4">Download the light-bulb demonstration / 下载拧灯泡演示</a>
-          </video>
-          <div class="details">
-            <div class="meta"><span class="tag">04 · ReBot / B601</span><span>47.0 s · 1280 × 720</span></div>
-            <h2 id="bulb-title">Unscrew the light bulb</h2>
-            <p class="zh" lang="zh-CN">连续多圈拧下灯泡并放置到桌面（50 条演示 · 12 epochs / 5,892 步 · batch 96）</p>
-            <a class="download" href="assets/rebot_unscrew_the_light_bulb.mp4" download>Download MP4 / <span lang="zh-CN">下载原视频</span> · 9.7 MB</a>
           </div>
         </article>
       </section>
