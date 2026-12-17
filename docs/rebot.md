@@ -154,15 +154,16 @@ Complete robot calibration, CAN setup and camera permissions. Use cameras at 640
 
 ### 5.1 Select a task
 
-The B601 three-task model used in this repository's demonstrations selects tasks through full English instructions:
+The B601 demonstrations in this repository select tasks through full English instructions:
 
 | Task | Full instruction sent to the model |
 | --- | --- |
 | Cube into bowl | `Grasp the cube to the bowl` |
 | Pen into box | `Grasp the pen to the box` |
 | Cube into drawer | `Grasp the cube into the closed top drawer` |
+| Unscrew light bulb | `Unscrew the light bulb` |
 
-Complete launch commands for each task are listed below. Run the one for your chosen task; `--task` must appear before `run`. All three tasks share the same three-task checkpoint, and task selection works in both synchronous and RTC modes. For your own trained model, use its training task instruction.
+Complete launch commands for each task are listed below. Run the one for your chosen task; `--task` must appear before `run`. The first three tasks share a three-task checkpoint (`--duration 30`), while `Unscrew the light bulb` uses a dedicated single-task checkpoint (`--duration 60`; see [demonstrated checkpoint settings](#reported-settings)). Task selection works in both synchronous and RTC modes. For your own trained model, use its training task instruction.
 
 To set a persistent default, edit the top-level field in `deployment/local/client.yml`:
 
@@ -202,13 +203,21 @@ bash wallx --config deployment/local/profile.yml \
   local -- --task "Grasp the cube into the closed top drawer" run --duration 30
 ```
 
+**Unscrew light bulb — `Unscrew the light bulb`**
+
+```bash
+bash wallx --config deployment/local/profile.yml \
+  --machine deployment/machines/standalone.local.yml \
+  local -- --task "Unscrew the light bulb" run --duration 60
+```
+
 Each local launch command loads the model and automatically checks the cameras, CAN feedback and inference before enabling the motors, homing and executing the task. Normal shutdown homes the arm and sends disable commands. Wait for homing to finish before starting another episode.
 
 Set these runtime options in `deployment/local/client.yml`; enabling RTC uses the same task launch command:
 
 | Field | Default | Purpose |
 | --- | --- | --- |
-| `control.duration_s` | `300.0` | Episode duration; the commands above temporarily select 30 seconds with `--duration 30`. Omit that option to use the configured duration |
+| `control.duration_s` | `300.0` | Episode duration; the commands above temporarily select 30 or 60 seconds with `--duration 30` or `--duration 60`. Omit that option to use the configured duration |
 | `rtc.enabled` | `false` | Synchronous inference; set to `true` to enable RTC |
 | `display_data` | `true` | Show Rerun; set to `false` for an SSH session without a desktop |
 | `save_rollout` | `true` | Save recordings; controlled independently of the live display |
@@ -261,8 +270,33 @@ bash wallx --config deployment/local/profile.yml \
   client --task "Grasp the cube into the closed top drawer" run --duration 30
 ```
 
+**Unscrew light bulb — `Unscrew the light bulb`**
+
+```bash
+bash wallx --config deployment/local/profile.yml \
+  --machine deployment/machines/robot.local.yml \
+  client --task "Unscrew the light bulb" run --duration 60
+```
+
 <a id="results"></a>
 
 ## 6. View results
 
 Each episode creates a separate directory under `output_root` containing configuration, `report.json`, events and recordings. `stop_outcome` records the stop reason or operator success/failure label; `shutdown.homing` records the homing result. Reaching the time limit means the episode budget expired; judge task success from observation or video.
+
+<a id="reported-settings"></a>
+
+## 7. Demonstrated B601 checkpoint settings
+
+The [README task demonstrations](../README.md#rebot-demos) use full-parameter Wall-OSS-0.5 fine-tuning in `bfloat16` with two 640 × 480 RGB cameras (`front_view` and `side_view`) at 30 Hz and 32-step action chunks:
+
+| Setting | Three-task tabletop checkpoint | Unscrew-light-bulb checkpoint |
+| --- | --- | --- |
+| Tasks | `Grasp the cube to the bowl`, `Grasp the pen to the box`, `Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
+| Foundation weights | `X-Square-Robot/wall-oss-0.5` (`bfloat16`) | `X-Square-Robot/wall-oss-0.5` (`bfloat16`, gradient checkpointing) |
+| Demonstrations | Multi-task B601 tabletop dataset (`sqrt` task sampling) | 50 demonstrations, 47,093 frames at 30 Hz (16.3–62.9 s/episode, mean 31.4 s) |
+| Action representation | 32-step joint delta (`[6, 1, 19]`, aligned `padding: zero`) | 32-step chunk (`chunk_size=32`): relative delta on 6 arm joints, absolute gripper (`[6, 1, 19]`, aligned `padding: zero`) |
+| Global batch size | 64 (`8 × 8`, accumulation `1`) | 96 (`3 × 32`, microbatch `4`, 491 steps/epoch) |
+| Training budget | 12 epochs (`16000` updates, deployed `step 15999`) | 12 epochs (`5892` updates; candidate checkpoints span Epochs 6–12 / steps `2946`–`5892`, deployed Epoch 12 / `step 5892`) |
+| Optimizer and LR | AdamW, peak `5e-5` → `1e-6` cosine, `500`-step warmup, `seed 10222` | AdamW, peak `5e-5` → `5e-6` cosine over `5892` steps, `295`-step (5%) warmup, `seed 42` |
+| Real-robot inference | 30 Hz control, `--duration 30`, synchronous or RTC (`rtc.enabled: true`) | 30 Hz control, `--duration 60` (completes unscrewing, placement and homing in ~47 s), synchronous or RTC (`rtc.enabled: true`) |

@@ -33,6 +33,7 @@ ckpt/
 !/assets/rebot_grasp_the_cube_to_the_bowl.mp4
 !/assets/rebot_grasp_the_pen_to_the_box.mp4
 !/assets/rebot_grasp_the_cube_into_the_closed_top_drawer.mp4
+!/assets/rebot_unscrew_the_light_bulb.mp4
 
 # Editor / OS noise
 .DS_Store

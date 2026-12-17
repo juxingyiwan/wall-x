@@ -154,15 +154,16 @@ sha256sum /path/to/checkpoints/my_experiment/3_800/model.safetensors
 
 ### 5.1 选择任务
 
-本仓库演示使用的 B601 三任务模型通过完整英文指令选择任务：
+本仓库的 B601 演示通过完整英文指令选择任务：
 
 | 任务 | 传给模型的完整指令 |
 | --- | --- |
 | 方块入碗 | `Grasp the cube to the bowl` |
 | 笔入盒 | `Grasp the pen to the box` |
 | 方块入抽屉 | `Grasp the cube into the closed top drawer` |
+| 拧下灯泡 | `Unscrew the light bulb` |
 
-下面按任务分别列出完整启动命令，选择目标任务对应的一条执行；`--task` 必须放在 `run` 前面。这三个任务共用同一个三任务 checkpoint，任务选择在同步与 RTC 模式下均生效。使用自行训练的模型时，填写该模型训练时使用的任务指令。
+下面按任务分别列出完整启动命令，选择目标任务对应的一条执行；`--task` 必须放在 `run` 前面。前三个任务共用同一个三任务 checkpoint（`--duration 30`），`Unscrew the light bulb` 使用单独训练的单任务 checkpoint（`--duration 60`，训练参数见[演示任务参数](#reported-settings)）；任务选择在同步与 RTC 模式下均生效。使用自行训练的模型时，填写该模型训练时使用的任务指令。
 
 如果希望固定默认任务，在 `deployment/local/client.yml` 顶层设置：
 
@@ -202,13 +203,21 @@ bash wallx --config deployment/local/profile.yml \
   local -- --task "Grasp the cube into the closed top drawer" run --duration 30
 ```
 
+**拧下灯泡 — `Unscrew the light bulb`**
+
+```bash
+bash wallx --config deployment/local/profile.yml \
+  --machine deployment/machines/standalone.local.yml \
+  local -- --task "Unscrew the light bulb" run --duration 60
+```
+
 每条本地启动命令都会加载模型，自动检查相机、CAN 反馈与模型推理，通过后才使能电机、完成启动归位并执行任务。正常结束会归位并发送失能命令。等待归位完成后再开始下一轮。
 
 在 `deployment/local/client.yml` 设置以下运行选项；RTC 设为开启后仍使用同一条任务启动命令：
 
 | 字段 | 默认值 | 用途 |
 | --- | --- | --- |
-| `control.duration_s` | `300.0` | 每轮时长；上述命令用 `--duration 30` 临时改为 30 秒，去掉该参数即使用配置值 |
+| `control.duration_s` | `300.0` | 每轮时长；上述命令用 `--duration 30` 或 `--duration 60` 临时改为 30 或 60 秒，去掉该参数即使用配置值 |
 | `rtc.enabled` | `false` | 同步推理；改为 `true` 开启 RTC |
 | `display_data` | `true` | 显示 Rerun；无桌面的 SSH 会话设为 `false` |
 | `save_rollout` | `true` | 保存录像；与实时显示分别控制 |
@@ -261,8 +270,33 @@ bash wallx --config deployment/local/profile.yml \
   client --task "Grasp the cube into the closed top drawer" run --duration 30
 ```
 
+**拧下灯泡 — `Unscrew the light bulb`**
+
+```bash
+bash wallx --config deployment/local/profile.yml \
+  --machine deployment/machines/robot.local.yml \
+  client --task "Unscrew the light bulb" run --duration 60
+```
+
 <a id="results"></a>
 
 ## 6. 查看结果
 
 每轮在 `output_root` 下创建独立目录，保存配置、`report.json`、事件和录像。`stop_outcome` 记录结束原因或人工成功/失败标记，`shutdown.homing` 记录归位结果。到时结束只代表时长用完，任务是否成功按现场观察或录像判断。
+
+<a id="reported-settings"></a>
+
+## 7. 演示任务的训练与部署参数
+
+[README 真机任务演示](../README.zh-CN.md#rebot-demos)均基于 Wall-OSS-0.5 进行 `bfloat16` 全参数微调，使用 30 Hz 双路 640 × 480 RGB 相机（`front_view` 与 `side_view`）和 32 步动作分块：
+
+| 参数项 | 三任务桌面操作 checkpoint | 拧灯泡单任务 checkpoint |
+| --- | --- | --- |
+| 任务指令 | `Grasp the cube to the bowl`、`Grasp the pen to the box`、`Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
+| 基座权重与精度 | `X-Square-Robot/wall-oss-0.5`（`bfloat16`） | `X-Square-Robot/wall-oss-0.5`（`bfloat16`，开启梯度检查点） |
+| 演示数据规模 | B601 多任务桌面数据集（`sqrt` 任务采样） | 50 条真机示教，30 Hz 共 47,093 帧（单集 16.3–62.9 秒，均值 31.4 秒） |
+| 动作表示 | 32 步关节增量（`[6, 1, 19]`，对齐 `padding: zero`） | 32 步动作块（`chunk_size=32`）：6 个机械臂关节使用相对增量、夹爪使用绝对目标（`[6, 1, 19]`，对齐 `padding: zero`） |
+| 全局批大小 | 64（`8 × 8`，梯度累积 `1`） | 96（`3 × 32`，microbatch `4`，每轮 491 步） |
+| 训练轮数与步数 | 12 个 epoch（`16000` 次更新，部署 `step 15999`） | 12 个 epoch（`5892` 次更新；重点评估第 6–12 轮即步数 `2946`–`5892`，部署第 12 轮定版 `step 5892`） |
+| 优化器与学习率调度 | AdamW，峰值 `5e-5` → `1e-6` 余弦衰减，`500` 步预热，`seed 10222` | AdamW，峰值 `5e-5` → `5e-6` 按 `5892` 步余弦衰减，`295` 步（5%）线性预热，`seed 42` |
+| 真机推理配置 | 30 Hz 控制，`--duration 30`，支持同步或 RTC（`rtc.enabled: true`） | 30 Hz 控制，`--duration 60`（约 47 秒完成多圈拧下、桌面放置与归位），支持同步或 RTC（`rtc.enabled: true`） |

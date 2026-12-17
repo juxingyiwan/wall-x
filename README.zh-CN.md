@@ -23,7 +23,7 @@ cd wall-x
 | --- | --- |
 | **[LIBERO：训练与评估](docs/libero.zh-CN.md)** | [安装环境](docs/libero.zh-CN.md#environment) → [模型与模拟器](docs/libero.zh-CN.md#assets) → [数据与配置](docs/libero.zh-CN.md#data) → [训练](docs/libero.zh-CN.md#train) → [评估](docs/libero.zh-CN.md#evaluate) → [查看结果](docs/libero.zh-CN.md#results) |
 | **[RoboTwin 2.0：训练与评估](docs/robotwin.zh-CN.md)** | [安装环境](docs/robotwin.zh-CN.md#environment) → [模型与资源](docs/robotwin.zh-CN.md#assets) → [数据准备](docs/robotwin.zh-CN.md#data) → [配置并训练](docs/robotwin.zh-CN.md#train) → [评估](docs/robotwin.zh-CN.md#evaluate) → [查看结果](docs/robotwin.zh-CN.md#results) |
-| **[ReBot / B601：训练与部署](docs/rebot.zh-CN.md)** | [安装环境](docs/rebot.zh-CN.md#environment) → [模型资源](docs/rebot.zh-CN.md#assets) → [训练（可选）](docs/rebot.zh-CN.md#train) → [机器人配置](docs/rebot.zh-CN.md#configuration) → [选择任务](docs/rebot.zh-CN.md#task) → [本地运行](docs/rebot.zh-CN.md#operate) / [网络运行](docs/rebot.zh-CN.md#network) → [查看结果](docs/rebot.zh-CN.md#results) |
+| **[ReBot / B601：训练与部署](docs/rebot.zh-CN.md)** | [安装环境](docs/rebot.zh-CN.md#environment) → [模型资源](docs/rebot.zh-CN.md#assets) → [训练（可选）](docs/rebot.zh-CN.md#train) → [机器人配置](docs/rebot.zh-CN.md#configuration) → [选择任务](docs/rebot.zh-CN.md#task) → [本地运行](docs/rebot.zh-CN.md#operate) / [网络运行](docs/rebot.zh-CN.md#network) → [查看结果](docs/rebot.zh-CN.md#results) → [演示训练参数](docs/rebot.zh-CN.md#reported-settings) |
 
 每份指南都包含完整流程的操作命令。首次使用请按顺序阅读；已有训练好的任务 checkpoint 时，完成环境和资源准备后，可直接进入评估或机器人配置。各场景使用独立环境，RoboTwin 另设模拟器环境。本仓库尚未发布实验所用的任务权重。
 
@@ -49,10 +49,17 @@ Wall-OSS-0.5 真机对比：**左侧开启 RTC（实时动作分块），右侧�
 
 [🎬 视频展厅](https://juxingyiwan.github.io/wall-x/showcase.html)
 
-| `Grasp the cube to the bowl` | `Grasp the pen to the box` | `Grasp the cube into the closed top drawer` |
-| --- | --- | --- |
-| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
-| [🎬 播放视频 · 12.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 播放视频 · 11.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [🎬 播放视频 · 13.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
+| `Grasp the cube to the bowl` | `Grasp the pen to the box` |
+| --- | --- |
+| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+| [🎬 播放视频 · 12.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 播放视频 · 11.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+
+| `Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
+| --- | --- |
+| [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
+| [🎬 播放视频 · 13.4 秒](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [🎬 播放视频 · 47.0 秒](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
+
+前三个桌面抓取与抽屉任务共用 12-epoch 三任务 Wall-OSS-0.5 checkpoint（有效 batch 64，16,000 次更新）；`Unscrew the light bulb` 使用在 50 条真机演示（30 Hz 共 47,093 帧，有效 batch 96，12 个 epoch 共 5,892 次更新，采用 `step 5892` 权重）上微调的单任务 Wall-OSS-0.5 checkpoint，详见 [ReBot 训练与部署参数](docs/rebot.zh-CN.md#reported-settings)。
 
 <a id="experiments"></a>
 
@@ -60,7 +67,7 @@ Wall-OSS-0.5 真机对比：**左侧开启 RTC（实时动作分块），右侧�
 
 指南提供固定版本的基础模型与数据下载、训练配置和评估命令。评估使用训练产出的任务 checkpoint，并读取随附配置与归一化统计量。
 
-复现入口：[LIBERO 资源](docs/libero.zh-CN.md#assets) · [LIBERO 训练与数据划分](docs/libero.zh-CN.md#train) · [LIBERO 评估](docs/libero.zh-CN.md#evaluate) · [RoboTwin 资源](docs/robotwin.zh-CN.md#assets) · [RoboTwin 五任务协议与种子](docs/robotwin.zh-CN.md#reported-settings)。
+复现入口：[LIBERO 资源](docs/libero.zh-CN.md#assets) · [LIBERO 训练与数据划分](docs/libero.zh-CN.md#train) · [LIBERO 评估](docs/libero.zh-CN.md#evaluate) · [RoboTwin 资源](docs/robotwin.zh-CN.md#assets) · [RoboTwin 五任务协议与种子](docs/robotwin.zh-CN.md#reported-settings) · [ReBot B601 任务训练参数](docs/rebot.zh-CN.md#reported-settings)。
 
 <a id="libero-results"></a>
 

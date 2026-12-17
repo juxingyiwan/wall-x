@@ -23,7 +23,7 @@ cd wall-x
 | --- | --- |
 | **[LIBERO: training and evaluation](docs/libero.md)** | [Install](docs/libero.md#environment) → [Model and simulator](docs/libero.md#assets) → [Data and configuration](docs/libero.md#data) → [Train](docs/libero.md#train) → [Evaluate](docs/libero.md#evaluate) → [View results](docs/libero.md#results) |
 | **[RoboTwin 2.0: training and evaluation](docs/robotwin.md)** | [Install](docs/robotwin.md#environment) → [Model and assets](docs/robotwin.md#assets) → [Data](docs/robotwin.md#data) → [Configure and train](docs/robotwin.md#train) → [Evaluate](docs/robotwin.md#evaluate) → [View results](docs/robotwin.md#results) |
-| **[ReBot / B601: training and deployment](docs/rebot.md)** | [Install](docs/rebot.md#environment) → [Model assets](docs/rebot.md#assets) → [Train (optional)](docs/rebot.md#train) → [Configure the robot](docs/rebot.md#configuration) → [Select a task](docs/rebot.md#task) → [Run locally](docs/rebot.md#operate) / [Run over a network](docs/rebot.md#network) → [View results](docs/rebot.md#results) |
+| **[ReBot / B601: training and deployment](docs/rebot.md)** | [Install](docs/rebot.md#environment) → [Model assets](docs/rebot.md#assets) → [Train (optional)](docs/rebot.md#train) → [Configure the robot](docs/rebot.md#configuration) → [Select a task](docs/rebot.md#task) → [Run locally](docs/rebot.md#operate) / [Run over a network](docs/rebot.md#network) → [View results](docs/rebot.md#results) → [Demonstrated settings](docs/rebot.md#reported-settings) |
 
 Each guide contains the commands for the full workflow. For your first run, follow it in order. With a trained task checkpoint, complete environment and resource setup, then go directly to evaluation or robot configuration. Each workflow has its own environment, with a separate simulator environment for RoboTwin. The task checkpoints used for the reported experiments have not been released.
 
@@ -49,10 +49,17 @@ The silent animations show each complete demonstration at its original speed. Cl
 
 [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html)
 
-| `Grasp the cube to the bowl` | `Grasp the pen to the box` | `Grasp the cube into the closed top drawer` |
-| --- | --- | --- |
-| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
-| [🎬 Watch video · 12.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 Watch video · 11.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#pen) | [🎬 Watch video · 13.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) |
+| `Grasp the cube to the bowl` | `Grasp the pen to the box` |
+| --- | --- |
+| [![Grasp the cube to the bowl](assets/rebot_grasp_the_cube_to_the_bowl.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [![Grasp the pen to the box](assets/rebot_grasp_the_pen_to_the_box.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+| [🎬 Watch video · 12.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#cube) | [🎬 Watch video · 11.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#pen) |
+
+| `Grasp the cube into the closed top drawer` | `Unscrew the light bulb` |
+| --- | --- |
+| [![Grasp the cube into the closed top drawer](assets/rebot_grasp_the_cube_into_the_closed_top_drawer.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
+| [🎬 Watch video · 13.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#drawer) | [🎬 Watch video · 47.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) |
+
+The first three tabletop tasks share a 12-epoch three-task Wall-OSS-0.5 checkpoint (effective batch 64, 16,000 updates). `Unscrew the light bulb` uses a 12-epoch single-task Wall-OSS-0.5 checkpoint trained on 50 demonstrations (47,093 frames at 30 Hz, effective batch 96, 5,892 updates, evaluated at `step 5892`); see [ReBot training and deployment settings](docs/rebot.md#reported-settings).
 
 <a id="experiments"></a>
 
@@ -60,7 +67,7 @@ The silent animations show each complete demonstration at its original speed. Cl
 
 The guides provide pinned foundation-model and data downloads, training configurations and evaluation commands. Evaluation uses a trained task checkpoint with its saved configuration and normalization statistics.
 
-Reproduction entry points: [LIBERO resources](docs/libero.md#assets) · [LIBERO training and split](docs/libero.md#train) · [LIBERO evaluation](docs/libero.md#evaluate) · [RoboTwin resources](docs/robotwin.md#assets) · [RoboTwin five-task protocol and seeds](docs/robotwin.md#reported-settings).
+Reproduction entry points: [LIBERO resources](docs/libero.md#assets) · [LIBERO training and split](docs/libero.md#train) · [LIBERO evaluation](docs/libero.md#evaluate) · [RoboTwin resources](docs/robotwin.md#assets) · [RoboTwin five-task protocol and seeds](docs/robotwin.md#reported-settings) · [ReBot B601 task settings](docs/rebot.md#reported-settings).
 
 <a id="libero-results"></a>
 
