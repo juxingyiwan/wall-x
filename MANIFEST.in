@@ -23,6 +23,9 @@ include assets/rebot_grasp_the_pen_to_the_box.mp4
 include assets/rebot_unscrew_the_light_bulb.gif
 include assets/rebot_unscrew_the_light_bulb.jpg
 include assets/rebot_unscrew_the_light_bulb.mp4
+include assets/rebot_unscrew_the_light_bulb_lighting.gif
+include assets/rebot_unscrew_the_light_bulb_lighting.jpg
+include assets/rebot_unscrew_the_light_bulb_lighting.mp4
 include assets/rebot_walloss05_padding_comparison.gif
 include assets/rebot_walloss05_padding_comparison.jpg
 include assets/rebot_walloss05_padding_comparison.mp4

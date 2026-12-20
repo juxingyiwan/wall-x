@@ -299,4 +299,4 @@ bash wallx --config deployment/local/profile.yml \
 | 全局批大小 | 64（`8 × 8`，梯度累积 `1`） | 96（`3 × 32`，microbatch `4`，每轮 491 步） |
 | 训练轮数与步数 | 12 个 epoch（`16000` 次更新，部署 `step 15999`） | 12 个 epoch（`5892` 次更新；重点评估第 6–12 轮即步数 `2946`–`5892`，部署第 12 轮定版 `step 5892`） |
 | 优化器与学习率调度 | AdamW，峰值 `5e-5` → `1e-6` 余弦衰减，`500` 步预热，`seed 10222` | AdamW，峰值 `5e-5` → `5e-6` 按 `5892` 步余弦衰减，`295` 步（5%）线性预热，`seed 42` |
-| 真机推理配置 | 30 Hz 控制，`--duration 30`，支持同步或 RTC（`rtc.enabled: true`） | 30 Hz 控制，`--duration 60`（约 47 秒完成多圈拧下、桌面放置与归位），支持同步或 RTC（`rtc.enabled: true`） |
+| 真机推理配置 | 30 Hz 控制，`--duration 30`，支持同步或 RTC（`rtc.enabled: true`） | 30 Hz 控制，`--duration 60`（常规室内光照约 47 秒、强直射阳光/阴影光线扰动约 40.4 秒完成多圈拧下、桌面放置与归位），支持同步或 RTC（`rtc.enabled: true`） |

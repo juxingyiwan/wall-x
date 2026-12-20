@@ -35,11 +35,14 @@ Each guide contains the commands for the full workflow. For your first run, foll
 
 ### ReBot: Unscrew the light bulb (featured long-horizon demo)
 
-Real-robot demonstration of `Unscrew the light bulb` on ReBot/B601: continuous multi-turn unscrewing and placement using a 12-epoch single-task Wall-OSS-0.5 checkpoint (50 demonstrations, 47,093 frames at 30 Hz, effective batch 96, 5,892 updates, evaluated at `step 5892`). The silent animation plays at original speed; click it to watch the full-resolution video with sound.
+Real-robot demonstrations of `Unscrew the light bulb` on ReBot/B601: continuous multi-turn unscrewing and placement using the same 12-epoch single-task Wall-OSS-0.5 checkpoint (50 demonstrations, 47,093 frames at 30 Hz, effective batch 96, 5,892 updates, evaluated at `step 5892`), shown under standard indoor lighting and strong lighting perturbation (direct sunlight, shadows and surface glare). The silent animations play at original speed; click either preview to watch the full-resolution video with sound.
 
-[![Unscrew the light bulb](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb)
+| Standard indoor lighting | Lighting perturbation (direct sunlight & shadows) |
+| --- | --- |
+| [![Unscrew the light bulb (standard lighting)](assets/rebot_unscrew_the_light_bulb.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) | [![Unscrew the light bulb (lighting perturbation)](assets/rebot_unscrew_the_light_bulb_lighting.gif)](https://juxingyiwan.github.io/wall-x/showcase.html#bulb-lighting) |
+| [🎬 Watch full video · 47.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) | [🎬 Watch full video · 40.4 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb-lighting) |
 
-[🎬 Watch full video · 47.0 s](https://juxingyiwan.github.io/wall-x/showcase.html#bulb) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [ReBot training and deployment settings](docs/rebot.md#reported-settings)
+[🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [ReBot training and deployment settings](docs/rebot.md#reported-settings)
 
 <a id="rebot-results"></a>
 

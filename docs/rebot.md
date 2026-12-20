@@ -299,4 +299,4 @@ The [README task demonstrations](../README.md#rebot-demos) use full-parameter Wa
 | Global batch size | 64 (`8 × 8`, accumulation `1`) | 96 (`3 × 32`, microbatch `4`, 491 steps/epoch) |
 | Training budget | 12 epochs (`16000` updates, deployed `step 15999`) | 12 epochs (`5892` updates; candidate checkpoints span Epochs 6–12 / steps `2946`–`5892`, deployed Epoch 12 / `step 5892`) |
 | Optimizer and LR | AdamW, peak `5e-5` → `1e-6` cosine, `500`-step warmup, `seed 10222` | AdamW, peak `5e-5` → `5e-6` cosine over `5892` steps, `295`-step (5%) warmup, `seed 42` |
-| Real-robot inference | 30 Hz control, `--duration 30`, synchronous or RTC (`rtc.enabled: true`) | 30 Hz control, `--duration 60` (completes unscrewing, placement and homing in ~47 s), synchronous or RTC (`rtc.enabled: true`) |
+| Real-robot inference | 30 Hz control, `--duration 30`, synchronous or RTC (`rtc.enabled: true`) | 30 Hz control, `--duration 60` (~47 s under standard indoor lighting; ~40.4 s under strong direct-sunlight/shadow lighting perturbation, including unscrewing, placement and homing), synchronous or RTC (`rtc.enabled: true`) |
