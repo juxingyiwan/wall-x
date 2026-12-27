@@ -1,6 +1,6 @@
 # Wall-X: Simulation Training, Evaluation and Real-Robot Deployment
 
-[中文](README.zh-CN.md) · [💡 Light-bulb demo](#rebot-bulb) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [Upstream Wall-X](https://github.com/X-Square-Robot/wall-x) · [Contributing](CONTRIBUTING.md) · [All CI checks](https://github.com/juxingyiwan/wall-x/actions)
+[中文](README.zh-CN.md) · [💡 Light-bulb demo](#rebot-bulb) · [🎬 Video showcase](https://juxingyiwan.github.io/wall-x/showcase.html) · [Upstream Wall-X](https://github.com/X-Square-Robot/wall-x) · [Contributing](CONTRIBUTING.md) · [All CI checks](https://github.com/juxingyiwan/wall-x/actions) · [ReBot B601-RS Stack](https://github.com/juxingyiwan/rebot-b601-rs-stack)
 
 [![Core CPU regressions](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/core-tests.yml) [![B601 deployment adapter](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml/badge.svg?branch=main)](https://github.com/juxingyiwan/wall-x/actions/workflows/deployment.yml)
 
